@@ -192,7 +192,7 @@ class CVRequestControllerTest {
     }
 
     @Test
-    void shouldReturnServiceUnavailableWhenEmailFails()
+    void shouldAllowDownloadWhenEmailFails()
             throws Exception {
 
         doThrow(CVEmailException.class)
@@ -202,11 +202,16 @@ class CVRequestControllerTest {
         mockMvc.perform(post("/api/cv/request")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(VALID_REQUEST))
-                .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.error")
-                        .value("CV requests are temporarily unavailable. Please try again later."));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message")
+                        .value("Thanks for your interest in my work!"))
+                .andExpect(jsonPath("$.downloadToken")
+                        .value("test-download-token"));
 
-        verify(tokenService, never()).generateToken();
+        verify(cvRequestService, times(1))
+                .processRequest(any(CVRequest.class));
+
+        verify(tokenService, times(1))
+                .generateToken();
     }
 }
-
