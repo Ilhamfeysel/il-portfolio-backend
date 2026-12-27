@@ -32,8 +32,9 @@ build/
 ### VS Code ###
 .vscode/
 
-# Private CV files
+# Ignore CV files except the approved portfolio CV
 /src/main/resources/cv/*.pdf
+!/src/main/resources/cv/Ilham_Feysel_CV.pdf
 /downloaded-cv.pdf
 
 .env

@@ -2,7 +2,7 @@ package com.ilham.portfolio.controller;
 
 import com.ilham.portfolio.service.CVDownloadTokenService;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/cv")
 @CrossOrigin(origins = "${portfolio.cors.allowed-origin}")
 public class CVDownloadController {
+
     @Value("${portfolio.cv.file-path}")
     private String cvFilePath;
 
@@ -27,7 +28,7 @@ public class CVDownloadController {
     public ResponseEntity<Resource> downloadCV(
             @RequestParam String token) {
 
-        Resource cv = new FileSystemResource(cvFilePath);
+        Resource cv = new ClassPathResource(cvFilePath);
 
         if (!cv.exists() || !cv.isReadable()) {
             return ResponseEntity.notFound().build();
